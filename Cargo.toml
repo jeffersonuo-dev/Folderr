@@ -1,0 +1,68 @@
+# Root package: the CLI binary + workspace root.
+[package]
+name = "folderr-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+# Binary name: `folderr.exe` instead of `folderr-cli.exe`.
+[[bin]]
+name = "folderr"
+path = "src/main.rs"
+
+[dependencies]
+# Local crates — dependency direction:
+#   cli -> adapters -> core
+#   cli -> secrets
+folderr-core = { path = "crates/folderr-core" }
+folderr-adapters = { path = "crates/folderr-adapters" }
+folderr-secrets = { path = "crates/folderr-secrets" }
+
+# App-boundary error handling.
+anyhow.workspace = true
+
+# Derive-based CLI parsing.
+clap = { version = "4", features = ["derive"] }
+
+[workspace]
+members = [
+    ".",
+    "crates/folderr-core",
+    "crates/folderr-adapters",
+    "crates/folderr-secrets",
+	"src-tauri",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+anyhow = "1"
+thiserror = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+walkdir = "2"
+sha2 = "0.10"
+hex = "0.4"
+
+# Sync HTTP client with pure-Rust TLS (rustls).
+# No OpenSSL / native C build dependencies on Windows.
+ureq = "2"
+
+# Archive crates. flate2 defaults to pure-Rust miniz_oxide (no zlib C dep).
+tar = "0.4"
+flate2 = "1"
+
+# OS-native credential store (Windows Credential Manager on Windows).
+keyring = "2"
+
+# Release profile: small, optimized executable for distribution.
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
+opt-level = "z"
+panic = "abort"

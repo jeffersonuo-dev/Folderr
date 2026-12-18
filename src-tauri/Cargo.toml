@@ -1,0 +1,27 @@
+[package]
+name = "folderr-gui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "folderr_gui_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde.workspace = true
+serde_json.workspace = true
+# remove rfd if you want, or leave it
+
+# Reuse the exact crates from Phases 1–6. Zero rewrite.
+folderr-core = { path = "../crates/folderr-core" }
+folderr-adapters = { path = "../crates/folderr-adapters" }
+folderr-secrets = { path = "../crates/folderr-secrets" }
+
+# Native OS folder picker dialog (pure Rust, no plugin boilerplate).
+rfd = "0.14"

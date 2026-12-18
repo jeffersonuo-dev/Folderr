@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Folderr</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Folderr</h1>
+    <p>Point at a folder, pick a host, get a URL.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1. Folder</h2>
+      <div class="row">
+        <input id="folder" type="text" placeholder="C:\dev\test-site" />
+        <button id="pickBtn">Browse…</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Provider</h2>
+      <div id="providers" class="grid"></div>
+      <div class="row" style="margin-top:10px;">
+        <label for="slug">Optional slug:</label>
+        <input id="slug" type="text" placeholder="my-site-7f3k" />
+      </div>
+      <div id="tools" class="tools"></div>
+    </section>
+
+    <section class="card">
+      <h2>3. Preview & Deploy</h2>
+      <div class="row">
+        <button id="previewBtn">Dry-run Preview</button>
+        <button id="deployBtn" class="primary">Deploy</button>
+      </div>
+      <pre id="output">Ready.</pre>
+      <div id="claimBox" class="claim hidden"></div>
+    </section>
+
+    <section class="card">
+      <h2>Accounts & Tokens</h2>
+      <div class="row">
+        <select id="tokProvider">
+          <option value="deed.page">deed.page</option>
+          <option value="surge">surge</option>
+          <option value="wasmer">wasmer</option>
+          <option value="rollout">rollout</option>
+        </select>
+        <input id="tokSlug" type="text" placeholder="slug or account" value="account" />
+        <button id="showTokBtn">Show Token</button>
+        <button id="forgetTokBtn">Forget Token</button>
+      </div>
+      <button id="authBtn">Run Interactive Login for Selected Provider</button>
+      <pre id="tokenOut"></pre>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

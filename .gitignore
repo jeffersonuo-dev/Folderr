@@ -1,0 +1,14 @@
+/target/
+/src-tauri/target/
+node_modules/
+ui/node_modules/
+src-tauri/gen/
+.env
+.env.*
+*.log
+*.msi
+*.exe
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

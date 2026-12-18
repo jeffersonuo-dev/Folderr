@@ -1,0 +1,13 @@
+[package]
+name = "folderr-secrets"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+# Typed error enum for keychain failures.
+thiserror.workspace = true
+
+# The ONLY dependency in this crate: OS keychain access.
+# Keeping it isolated makes it obvious this crate touches sensitive OS APIs.
+keyring.workspace = true

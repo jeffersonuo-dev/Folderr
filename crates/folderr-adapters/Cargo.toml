@@ -1,0 +1,22 @@
+[package]
+name = "folderr-adapters"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+# Domain types (Manifest, ManifestEntry).
+folderr-core = { path = "../folderr-core" }
+
+# Typed adapter errors.
+thiserror.workspace = true
+
+# Result serialization + defensive JSON parsing.
+serde.workspace = true
+serde_json.workspace = true
+
+# HTTP + archive crates only needed by HTTP adapters (deed.page).
+# CLI adapters use std::process::Command (no extra crate needed).
+ureq.workspace = true
+tar.workspace = true
+flate2.workspace = true
