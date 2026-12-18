@@ -78,8 +78,8 @@ Most static hosts expect a specific workflow: Git push, dashboard YAML, or an ac
 ```bash
 git clone https://github.com/<your-username>/folderr.git
 cd folderr
-cargo build --release```
-
+cargo build --release
+```
 Build Desktop GUI
 cargo tauri dev      # run in development
 cargo tauri build    # produce installers in target/release/bundle/
